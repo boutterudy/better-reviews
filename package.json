@@ -1,0 +1,43 @@
+{
+  "name": "better-reviews",
+  "version": "0.1.0",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "scripts"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "prettier --write .",
+    "release:patch": "pnpm run lint && pnpm run build && pnpm version patch && pnpm publish && git push && git push --tags",
+    "release:minor": "pnpm run lint && pnpm run build && pnpm version minor && pnpm publish && git push && git push --tags",
+    "release:major": "pnpm run lint && pnpm run build && pnpm version major && pnpm publish && git push && git push --tags"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "@types/node": "^25.6.0",
+    "eslint": "^9",
+    "playwright": "^1.52.0",
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5"
+  }
+}
